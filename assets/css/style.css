@@ -1,0 +1,75 @@
+
+body {
+    font-size: 0.95rem;      
+    line-height: 1.5;
+}
+
+p{
+    font-size: 1.2rem;
+}
+
+h1 { font-size: 1.9rem; }
+h2 { font-size: 1.6rem; }
+h3 { font-size: 1.35rem; }
+h4 { font-size: 1.2rem; }
+h5 { font-size: 1.05rem; }
+h6 { font-size: 0.95rem; }
+
+/* ---- Navbar ---- */
+.navbar-brand {
+    font-size: 1.4rem;
+}
+
+.navbar .nav-link {
+    font-size: 1.5rem;
+}
+
+.nav-side {
+    flex: 1 1 0;              /* equal left/right width so middle links stay centered */
+}
+
+/* ---- Buttons and forms ---- */
+.btn {
+    font-size: 1.2rem;
+}
+    
+
+.btn-lg {
+    font-size: 1.3rem;
+}
+
+.form-control,
+.form-label {
+    font-size: 0.9rem;
+}
+
+.form-text {
+    font-size: 0.8rem;
+}
+
+.alert {
+    font-size: 0.9rem;
+}
+
+/* ---- Landing page ---- */
+.hero {
+    background: linear-gradient(135deg, #0d6efd 0%, #4a2fbd 100%);
+    color: #fff;
+    padding: 70px 0;
+}
+
+.hero h1 {
+    font-size: 2.2rem;        /* overrides Bootstrap's big display-4 */
+}
+
+.hero .lead {
+    font-size: 1rem;
+}
+
+.feature-icon {
+    font-size: 1.8rem;
+}
+
+footer small {
+    font-size: 0.8rem;
+}
