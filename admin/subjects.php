@@ -1,21 +1,17 @@
 <?php
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../config/db.php';
+require_once __DIR__ . '/../includes/helper_function.php';
 requireRole('admin');
 
 $name = $_SESSION['name'] ?? 'Admin';
-
-// Escape helper
-function e($value) {
-    return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
-}
 
 // CSRF token (kept in the session)
 if (empty($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 }
 
-// ---------- Dropdown lists: fetched from the courses and semesters tables ----------
+//  Dropdown lists: fetched from the courses and semesters tables
 $courses = [];
 $semesters = [];
 $loadError = false;

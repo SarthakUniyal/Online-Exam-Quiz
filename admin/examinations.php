@@ -1,14 +1,10 @@
 <?php
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../config/db.php';
+require_once __DIR__ . '/../includes/helper_function.php';
 requireRole('admin');
 
 $name = $_SESSION['name'] ?? 'Admin';
-
-// Escape helper (protects the page from HTML injection)
-function e($value) {
-    return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
-}
 
 // CSRF token (kept in the session, checked on every form submit)
 if (empty($_SESSION['csrf_token'])) {
@@ -18,13 +14,12 @@ if (empty($_SESSION['csrf_token'])) {
 $statuses = ['Draft', 'Published', 'Completed', 'Cancelled'];
 
 // Default instructions: filled into the form for every NEW exam (the admin can still edit them there).
-// To change the default for all new exams, edit the text below.
 $defaultInstructions = "* Total 50 questions/marks as configured.\n"
     . "* Each question carries marks according to its settings.\n"
     . "* Do not refresh the examination unnecessarily.\n"
     . "* Submit your answers before the timer expires.";
 
-// ---------- Dropdown data, fetched from MySQL ----------
+//  Dropdown data, fetched from MySQL 
 $courses = [];
 $semesters = [];
 $subjects = [];
@@ -38,7 +33,7 @@ try {
 }
 $subjectIds = array_map('intval', array_column($subjects, 'subject_id'));
 
-// ---------- Check the form values. Returns an error text, or '' when everything is fine ----------
+// Check the form values. Returns an error text, or '' when everything is fine 
 function checkExam($d, $subjectIds, $statuses) {
     if (!in_array((int)$d['subject_id'], $subjectIds, true)) { return 'Select a course, a semester and a subject.'; }
 
@@ -139,7 +134,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-// ---------- Table data: every exam with its subject, course and semester ----------
+// Table data: every exam with its subject, course and semester 
 $exams = [];
 $tableError = false;
 try {
@@ -171,7 +166,7 @@ unset($_SESSION['flash']);
         :root { --sidebar-w: 250px; --nav-h: 56px; }
         .admin-body { min-height: 100vh; display: flex; flex-direction: column; }
 
-        /* ----- Top bar + left sidebar (same as dashboard) ----- */
+        /*Top bar + left sidebar (same as dashboard) */
         .admin-nav { height: var(--nav-h); z-index: 1030; }
         .admin-sidebar {
             position: fixed; top: var(--nav-h); bottom: 0; left: 0; width: var(--sidebar-w);
@@ -197,7 +192,7 @@ unset($_SESSION['flash']);
             .sidebar-open .sidebar-overlay { display: block; }
         }
 
-        /* ----- Page components ----- */
+        /* Page components */
         .page-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
         .page-head h1 { font-size: 1.35rem; font-weight: 700; }
         .panel { background: #fff; border: 1px solid #e9ecef; border-radius: 0.75rem; box-shadow: 0 1px 3px rgba(0,0,0,.04); padding: 1.25rem; }
@@ -568,7 +563,7 @@ unset($_SESSION['flash']);
         $('fReset').addEventListener('click', function () { $('fSearch').value = ''; $('fStatus').value = ''; apply(); });
         apply();
 
-        // ----- Dependent dropdowns: Course + Semester -> Subject -----
+        // Dependent dropdowns: Course + Semester -> Subject 
         var SUBJECTS = <?= json_encode($subjects, JSON_HEX_TAG) ?>;   // loaded from MySQL
         var DEFAULT_INSTRUCTIONS = <?= json_encode($defaultInstructions) ?>;
 
@@ -588,7 +583,7 @@ unset($_SESSION['flash']);
         $('xCourse').addEventListener('change', function () { fillSubjects(''); });
         $('xSem').addEventListener('change', function () { fillSubjects(''); });
 
-        // ----- Open the form: mode is 'add' or 'edit', data is optional -----
+        // Open the form: mode is 'add' or 'edit', data is optional 
         function openForm(mode, data) {
             form.reset();
             form.classList.remove('was-validated');
@@ -620,7 +615,7 @@ unset($_SESSION['flash']);
             if (!form.checkValidity()) { e.preventDefault(); form.classList.add('was-validated'); }
         });
 
-        // ----- Delete -----
+        // Delete
         document.querySelectorAll('[data-delete]').forEach(function (b) {
             b.addEventListener('click', function () {
                 $('delId').value = b.dataset.delete;

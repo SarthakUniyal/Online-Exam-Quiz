@@ -30,7 +30,7 @@ $stats = [
     ['Total Exam Attempts', $totalAttempts, 'clipboard-check', 'purple'],
 ];
 
-// ---------- Monthly exam attempts ----------
+//  Monthly exam attempts
 $monthCounts = array_fill(1, 12, 0);
 foreach (dbRows($pdo, "SELECT MONTH(created_at) AS m, COUNT(*) AS c FROM results
                        WHERE YEAR(created_at) = YEAR(CURDATE()) GROUP BY m") as $r) {
@@ -41,7 +41,7 @@ $monthly = [
     'values' => array_values($monthCounts),
 ];
 
-// ---------- Passed / Failed (Pending excluded for pie chart) ----------
+//  Passed / Failed Pie Chart 
 $o = dbRows($pdo, "SELECT 
                        SUM(CASE WHEN result_status = 'Pass' THEN 1 ELSE 0 END) AS passed, 
                        SUM(CASE WHEN result_status = 'Fail' THEN 1 ELSE 0 END) AS failed 
@@ -57,7 +57,7 @@ $outcome = [
     'Failed' => $failedCount
 ];
 
-// ---------- Recent examinations and registrations ----------
+//  Recent examinations and registrations 
 $exams = dbRows($pdo, "SELECT e.exam_id AS id, e.exam_name AS title, s.subject_name AS subject, e.created_at, e.status,
                               COUNT(DISTINCT r.student_id) AS registered
                        FROM examinations e
@@ -68,6 +68,8 @@ $exams = dbRows($pdo, "SELECT e.exam_id AS id, e.exam_name AS title, s.subject_n
 
 $students = dbRows($pdo, "SELECT * FROM users WHERE role = 'student' ORDER BY created_at DESC LIMIT 5");
 ?>
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -82,7 +84,7 @@ $students = dbRows($pdo, "SELECT * FROM users WHERE role = 'student' ORDER BY cr
         :root { --sidebar-w: 250px; --nav-h: 56px; }
         .admin-body { min-height: 100vh; display: flex; flex-direction: column; }
 
-        /* ----- Top bar + left sidebar ----- */
+        /*  Top bar + left sidebar */
         .admin-nav { height: var(--nav-h); z-index: 1030; }
         .admin-sidebar {
             position: fixed; top: var(--nav-h); bottom: 0; left: 0; width: var(--sidebar-w);
@@ -108,7 +110,7 @@ $students = dbRows($pdo, "SELECT * FROM users WHERE role = 'student' ORDER BY cr
             .sidebar-open .sidebar-overlay { display: block; }
         }
 
-        /* ----- Page components ----- */
+        /* Page components */
         .page-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 1.5rem; }
         .page-head h1 { font-size: 1.35rem; font-weight: 700; }
         .panel { background: #fff; border: 1px solid #e9ecef; border-radius: 0.75rem; box-shadow: 0 1px 3px rgba(0,0,0,.04); padding: 1.25rem; }
