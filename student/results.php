@@ -1,13 +1,10 @@
 <?php
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../config/db.php';
+require_once __DIR__ . '/../includes/helper_function.php';
 requireRole('student');   
 
 date_default_timezone_set('Asia/Kolkata');   
-
-function e($value) {
-    return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
-}
 
 function num($n) {
     return rtrim(rtrim(number_format((float)$n, 2, '.', ''), '0'), '.');
@@ -42,6 +39,8 @@ try {
     error_log('Results fetch failed: ' . $ex->getMessage());
 }
 ?>
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>

@@ -16,7 +16,7 @@ function one($pdo, $sql, $params)
     return (int) $stmt->fetchColumn();
 }
 
-// ---------- Fetch Student Info ----------
+// Fetch Student Info 
 $student = null;
 $loadError = false;
 try {

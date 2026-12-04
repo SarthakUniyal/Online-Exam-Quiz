@@ -15,7 +15,6 @@ try {
     $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
 
 } catch (PDOException $e) {
-    // Save the real error in the log, show a safe message on screen
     error_log("Database connection failed: " . $e->getMessage());
     die("Could not connect to the database. Please try again later.");
 }
