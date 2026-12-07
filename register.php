@@ -19,8 +19,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = "Please fill in all fields.";
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $error = "Please enter a valid email.";
-    } elseif ($role != "student" && $role != "teacher") {
-        $error = "Please select Student or Teacher.";
     } elseif (strlen($password) < 8) {
         $error = "Password must be at least 8 characters.";
     } elseif ($password != $confirm) {
@@ -99,20 +97,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <label class="form-label">Email address</label>
                     <input type="email" name="email" class="form-control"
                            value="<?= htmlspecialchars($email) ?>" placeholder="abc@gmail.com" required>
-                </div>
-
-                <div class="mb-3">
-                    <label class="form-label d-block">Register as</label>
-                    <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="radio" name="role" id="roleStudent"
-                               value="student" <?= $role == "student" ? "checked" : "" ?>>
-                        <label class="form-check-label" for="roleStudent">Student</label>
-                    </div>
-                    <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="radio" name="role" id="roleTeacher"
-                               value="teacher" <?= $role == "teacher" ? "checked" : "" ?>>
-                        <label class="form-check-label" for="roleTeacher">Teacher</label>
-                    </div>
                 </div>
 
                 <div class="mb-3">

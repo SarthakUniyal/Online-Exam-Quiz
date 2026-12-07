@@ -46,7 +46,6 @@ $subjectCount = $availableCount = $attemptedCount = $publishedCount = 0;
 try {
     if ($ready) {
         // An attempt counts only if it was submitted on or after the CURRENT start time of the exam.
-        // So when the admin moves the exam to a new date or time, an old attempt no longer makes it "Attempted".
         $stmt = $pdo->prepare("
             SELECT e.exam_id, e.exam_name, e.exam_date, e.start_time, e.duration_minutes, e.total_marks, e.passing_marks, e.status, e.instructions,
                    sub.subject_name,
@@ -487,7 +486,8 @@ $cards = [
     </aside>
 
     <div class="admin-wrap">
-        <main class="container-fluid px-3 px-md-4 py-4">
+        <!-- Added flex-grow-1 and d-flex flex-column to main -->
+        <main class="container-fluid px-3 px-md-4 py-4 d-flex flex-column flex-grow-1">
 
             <div class="page-head">
                 <div>
@@ -516,14 +516,15 @@ $cards = [
                 <?php endforeach; ?>
             </div>
 
-            <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+            <!-- Added flex-grow-1 to the row to fill available height for perfect centering -->
+            <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4 flex-grow-1">
                 <?php if (empty($exams)): ?>
-                    <div class="col-12 d-flex flex-column justify-content-center align-items-center"
-                        style="min-height: 60vh;">
+                    <!-- Removed min-height, added w-100 h-100 for proper flex centering -->
+                    <div class="col-12 w-100 h-100 d-flex flex-column justify-content-center align-items-center text-center pb-5">
                         <i data-lucide="inbox" style="width: 72px; height: 72px;"
                             class="mb-3 text-secondary opacity-25"></i>
                         <h4 class="fw-bold text-dark">No exams found</h4>
-                        <p class="text-muted text-center" style="max-width: 400px;">There are currently no exams assigned to
+                        <p class="text-muted" style="max-width: 400px;">There are currently no exams assigned to
                             your course and semester.</p>
                     </div>
                 <?php else: ?>
@@ -821,4 +822,5 @@ $cards = [
         })();
     </script>
 </body>
+
 </html>

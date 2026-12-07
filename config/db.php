@@ -1,7 +1,7 @@
 <?php
 
 $host = 'localhost';
-$db   = 'online_exam';   
+$db   = 'onlinexamquiz_db';   
 $user = 'root';        
 $pass = '';              
 
