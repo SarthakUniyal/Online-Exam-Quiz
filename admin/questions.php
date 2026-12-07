@@ -324,7 +324,6 @@ unset($_SESSION['flash']);
         <ul class="list-unstyled mb-0">
             <li><a class="side-link" href="dashboard.php"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a></li>
             <li><a class="side-link" href="students.php"><i data-lucide="graduation-cap"></i><span>Students</span></a></li>
-            <li><a class="side-link" href="teachers.php"><i data-lucide="users"></i><span>Teachers</span></a></li>
             <li><a class="side-link" href="subjects.php"><i data-lucide="book-open"></i><span>Subjects</span></a></li>
             <li><a class="side-link" href="examinations.php"><i data-lucide="file-text"></i><span>Examinations</span></a></li>
             <li><a class="side-link active" href="questions.php" aria-current="page"><i data-lucide="circle-help"></i><span>Questions</span></a></li>
