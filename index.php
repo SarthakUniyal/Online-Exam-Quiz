@@ -22,37 +22,61 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="assets/css/style.css" rel="stylesheet">
     <style>
+        /* Offset content + anchor links for the fixed navbar */
+        html {
+            scroll-padding-top: 70px; /* so #features / #how don't hide under navbar */
+        }
+        body {
+            padding-top: 56px; /* height of the collapsed navbar */
+        }
+
         .hero {
             background: linear-gradient(135deg, #0d6efd 0%, #4a2fbd 100%);
             color: #fff;
-            padding: 100px 0;
+            padding: clamp(3.5rem, 9vw, 6.25rem) 0;
         }
         .feature-icon {
             font-size: 2rem;
+        }
+
+        /* ---- Mobile tweaks ---- */
+        @media (max-width: 575.98px) {
+            .hero h1 { font-size: 1.9rem; }
+            .hero p  { font-size: 1rem; }
+            .feature-icon { font-size: 1.6rem; }
+            .feature-box p { font-size: .875rem; }
         }
     </style>
 </head>
 <body>
 
-<!-- Navbar -->
-<nav class="navbar navbar-expand navbar-dark bg-dark">
-    <div class="container-fluid px-4">
+<!-- Navbar (fixed at top while scrolling) -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+    <div class="container">
 
-        <!-- Left: brand -->
-        <div class="nav-side">
-            <a class="navbar-brand fw-bold" href="index.php">OnlineExam</a>
-        </div>
+        <!-- Brand -->
+        <a class="navbar-brand fw-bold" href="index.php">OnlineExam</a>
 
-        <!-- Center: links -->
-        <ul class="navbar-nav gap-3">
-            <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
-            <li class="nav-item"><a class="nav-link" href="#how">How it works</a></li>
-        </ul>
+        <!-- Mobile toggle -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#mainNav" aria-controls="mainNav"
+                aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
 
-        <!-- Right: buttons -->
-        <div class="nav-side d-flex justify-content-end gap-2">
-            <a class="btn btn-light btn-sm" href="login.php">Login</a>
-            <a class="btn btn-primary btn-sm" href="register.php">Register</a>
+        <!-- Collapsible content -->
+        <div class="collapse navbar-collapse" id="mainNav">
+            <!-- Center links -->
+            <ul class="navbar-nav mx-lg-auto gap-lg-3">
+                <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                <li class="nav-item"><a class="nav-link" href="#how">How it works</a></li>
+            </ul>
+
+            <!-- Right buttons -->
+            <div class="d-flex gap-2 mt-3 mt-lg-0">
+                <a class="btn btn-light btn-sm flex-fill" href="login.php">Login</a>
+                <a class="btn btn-primary btn-sm flex-fill" href="register.php">Register</a>
+            </div>
         </div>
 
     </div>
@@ -62,11 +86,13 @@
 <header class="hero text-center">
     <div class="container">
         <h1 class="display-5 fw-bold">Take Exams Online, Anytime</h1>
-        <p class="mt-3 mb-4">
+        <p class="mt-3 mb-4 mx-auto" style="max-width: 640px;">
             Timed quizzes, instant results, and a simple way for admins to manage questions and track performance.
         </p>
-        <a href="register.php" class="btn btn-light btn-lg px-4 me-2">Get Started</a>
-        <a href="login.php" class="btn btn-outline-light btn-lg px-4">Login</a>
+        <div class="d-grid d-sm-flex justify-content-sm-center gap-2">
+            <a href="register.php" class="btn btn-light btn-lg px-4">Get Started</a>
+            <a href="login.php" class="btn btn-outline-light btn-lg px-4">Login</a>
+        </div>
     </div>
 </header>
 
@@ -75,22 +101,22 @@
     <div class="container">
         <h2 class="text-center fw-bold mb-5">Features</h2>
         <div class="row g-4 text-center">
-            <div class="col-md-3">
+            <div class="col-6 col-lg-3 feature-box">
                 <div class="feature-icon">⏱️</div>
                 <h5 class="mt-2">Timed Exams</h5>
                 <p class="text-muted">Countdown timer with automatic submission when time runs out.</p>
             </div>
-            <div class="col-md-3">
+            <div class="col-6 col-lg-3 feature-box">
                 <div class="feature-icon">⚡</div>
                 <h5 class="mt-2">Instant Results</h5>
                 <p class="text-muted">Answers are evaluated automatically and scores shown immediately.</p>
             </div>
-            <div class="col-md-3">
+            <div class="col-6 col-lg-3 feature-box">
                 <div class="feature-icon">🔀</div>
                 <h5 class="mt-2">Randomized Questions</h5>
                 <p class="text-muted">Questions are shuffled for every attempt for a fair test.</p>
             </div>
-            <div class="col-md-3">
+            <div class="col-6 col-lg-3 feature-box">
                 <div class="feature-icon">🔒</div>
                 <h5 class="mt-2">Secure</h5>
                 <p class="text-muted">Protected logins, role-based access, and server-side checks.</p>
@@ -104,7 +130,7 @@
     <div class="container">
         <h2 class="text-center fw-bold mb-5">How It Works</h2>
         <div class="row g-4 text-center">
-            <div class="col-md-4">
+            <div class="col-12 col-md-4">
                 <div class="card h-100 shadow-sm border-0">
                     <div class="card-body">
                         <span class="badge bg-primary rounded-pill mb-3">1</span>
@@ -113,7 +139,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-4">
+            <div class="col-12 col-md-4">
                 <div class="card h-100 shadow-sm border-0">
                     <div class="card-body">
                         <span class="badge bg-primary rounded-pill mb-3">2</span>
@@ -122,7 +148,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-4">
+            <div class="col-12 col-md-4">
                 <div class="card h-100 shadow-sm border-0">
                     <div class="card-body">
                         <span class="badge bg-primary rounded-pill mb-3">3</span>
